@@ -1,0 +1,90 @@
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { CreditCard, Home, MessageSquare, ScanLine, Settings, Users } from 'lucide-react';
+import { Logo } from '@/components/ui';
+import { useSession } from '@/lib/session';
+import { cn } from '@/lib/utils';
+
+const NAV = [
+  { to: '/app', label: 'Home', icon: Home, end: true },
+  { to: '/app/card', label: 'Card', icon: CreditCard },
+  { to: '/app/scan', label: 'Scan', icon: ScanLine },
+  { to: '/app/customers', label: 'Customers', icon: Users },
+  { to: '/app/messages', label: 'Texts', icon: MessageSquare },
+  { to: '/app/settings', label: 'Settings', icon: Settings },
+];
+const MOBILE = ['/app', '/app/card', '/app/scan', '/app/customers', '/app/settings'];
+
+export default function AppShell() {
+  const { business, businesses, pick } = useSession();
+  const loc = useLocation();
+  return (
+    <div className="min-h-[100dvh] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+      <aside className="sticky top-0 hidden h-[100dvh] flex-col border-r border-black/[0.06] bg-white px-4 py-5 lg:flex">
+        <Logo className="px-2" />
+        <div className="mt-6 rounded-2xl bg-[#F6F7FB] p-2.5">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-black/5">
+              {business?.logo_url ? <img src={business.logo_url} alt="" className="max-h-full max-w-full object-contain p-1" /> : <span className="text-sm font-bold">{business?.name.charAt(0)}</span>}
+            </div>
+            <div className="min-w-0">
+              <div className="truncate text-sm font-semibold">{business?.name}</div>
+              {businesses.length > 1 ? (
+                <select value={business?.id} onChange={(e) => pick(e.target.value)} className="w-full truncate bg-transparent text-xs text-neutral-500 outline-none">
+                  {businesses.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <div className="text-xs capitalize text-neutral-500">{business?.role}</div>
+              )}
+            </div>
+          </div>
+        </div>
+        <nav className="mt-5 space-y-1">
+          {NAV.map((n) => (
+            <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => cn('flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium transition', isActive ? 'bg-ink text-white' : 'text-neutral-600 hover:bg-black/[0.04] hover:text-ink')}>
+              <n.icon className="h-[18px] w-[18px]" />
+              {n.label}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="mt-auto rounded-2xl bg-gradient-to-br from-brand to-[#9A8CFF] p-4 text-white">
+          <div className="text-sm font-semibold">Your join link</div>
+          <div className="mt-1 break-all text-xs opacity-85">{window.location.host}/j/{business?.slug}</div>
+        </div>
+      </aside>
+
+      <div className="min-w-0 pb-24 lg:pb-0">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-black/[0.06] bg-white/90 px-4 backdrop-blur lg:hidden">
+          <Logo />
+          <span className="max-w-[45%] truncate text-sm font-semibold text-neutral-600">{business?.name}</span>
+        </header>
+        <Outlet />
+      </div>
+
+      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-black/[0.06] bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+        {NAV.filter((n) => MOBILE.includes(n.to)).map((n) => {
+          const active = n.end ? loc.pathname === n.to : loc.pathname.startsWith(n.to);
+          if (n.to === '/app/scan') {
+            return (
+              <NavLink key={n.to} to={n.to} className="flex flex-col items-center justify-center">
+                <span className="-mt-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand text-white shadow-glow">
+                  <n.icon className="h-6 w-6" />
+                </span>
+                <span className="mt-0.5 text-[10px] font-semibold text-brand">Scan</span>
+              </NavLink>
+            );
+          }
+          return (
+            <NavLink key={n.to} to={n.to} end={n.end} className={cn('flex flex-col items-center gap-0.5 py-2 text-[10px] font-semibold', active ? 'text-ink' : 'text-neutral-400')}>
+              <n.icon className="h-5 w-5" />
+              {n.label}
+            </NavLink>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}
