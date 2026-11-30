@@ -222,34 +222,50 @@ export default function Start() {
     set({ photo: u, photoFile: f, photos: [u, ...d.photos], lookId: 'photo' });
   };
 
-  /* Account + business */
+  /* Account + business. Safe to press again: the business is only ever made once. */
+  const madeRef = useRef<{ id: string; slug: string } | null>(null);
   const create = async (draft: Draft) => {
     setStep('creating');
     try {
-      const made1 = await api.createBusiness({
-        name: draft.name.trim() || 'My business',
-        slug: slugify(draft.name),
-        logo: draft.logo && !draft.logo.startsWith('blob:') ? draft.logo : null,
-        brand: { primary: draft.primary, secondary: draft.secondary, photos: draft.photos.filter((p) => !p.startsWith('blob:')) },
-        website: draft.website,
-        program: draft.program,
-        design: defaultDesign(
-          { name: draft.name, logoUrl: draft.logo?.startsWith('blob:') ? null : draft.logo, primary: draft.primary, secondary: draft.secondary, photo: draft.photo?.startsWith('blob:') ? null : draft.photo },
-          draft.program,
-          draft.lookId,
-        ),
-      });
-      // Upload pictures chosen before sign-up, then put them on the card.
+      if (!madeRef.current) {
+        madeRef.current = await api.createBusiness({
+          name: draft.name.trim() || 'My business',
+          slug: slugify(draft.name),
+          logo: draft.logo && !draft.logo.startsWith('blob:') ? draft.logo : null,
+          brand: { primary: draft.primary, secondary: draft.secondary, photos: draft.photos.filter((p) => !p.startsWith('blob:')) },
+          website: draft.website,
+          program: draft.program,
+          design: defaultDesign(
+            { name: draft.name, logoUrl: draft.logo?.startsWith('blob:') ? null : draft.logo, primary: draft.primary, secondary: draft.secondary, photo: draft.photo?.startsWith('blob:') ? null : draft.photo },
+            draft.program,
+            draft.lookId,
+          ),
+        });
+      }
+      const made1 = madeRef.current;
+      // Pictures chosen before sign-up go up now. If one fails the card is still made without it.
       let logo = draft.logo?.startsWith('blob:') ? null : draft.logo;
       let photo = draft.photo?.startsWith('blob:') ? null : draft.photo;
-      if (draft.logoFile) logo = await api.upload(`b/${made1.id}/logo-${Date.now()}.${draft.logoFile.name.split('.').pop() || 'png'}`, draft.logoFile, draft.logoFile.type);
-      if (draft.photoFile) photo = await api.upload(`b/${made1.id}/photo-${Date.now()}.${draft.photoFile.name.split('.').pop() || 'jpg'}`, draft.photoFile, draft.photoFile.type);
-      if (draft.logoFile) await supabase.from('businesses').update({ logo_url: logo }).eq('id', made1.id);
+      if (draft.logoFile) {
+        try {
+          logo = await api.upload(`b/${made1.id}/logo-${Date.now()}.${draft.logoFile.name.split('.').pop() || 'png'}`, draft.logoFile, draft.logoFile.type);
+          await supabase.from('businesses').update({ logo_url: logo }).eq('id', made1.id);
+        } catch {
+          logo = null;
+        }
+      }
+      if (draft.photoFile) {
+        try {
+          photo = await api.upload(`b/${made1.id}/photo-${Date.now()}.${draft.photoFile.name.split('.').pop() || 'jpg'}`, draft.photoFile, draft.photoFile.type);
+        } catch {
+          photo = null;
+        }
+      }
       // Draw the card art (one per step of progress) so wallet cards can be issued straight away.
       try {
         await publishCard(made1.id, defaultDesign({ name: draft.name, logoUrl: logo, primary: draft.primary, secondary: draft.secondary, photo }, draft.program, draft.lookId), draft.program, draft.name);
       } catch {
-        /* the dashboard's designer can publish again */
+        /* the dashboard's designer shows "Publish" until the art is saved */
       }
       localStorage.removeItem(PENDING);
       // Their own card, so they can see it on their phone straight away.

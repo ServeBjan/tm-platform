@@ -59,8 +59,8 @@ export const api = {
     const { error } = await db.from('programs').update({ ...p, updated_at: new Date().toISOString() }).eq('business_id', businessId);
     if (error) throw err(error);
   },
-  async design(businessId: string): Promise<{ draft: unknown; published: unknown; version: number; published_at: string | null; artwork_url: string | null } | null> {
-    const { data, error } = await db.from('card_designs').select('draft, published, version, published_at, artwork_url').eq('business_id', businessId).maybeSingle();
+  async design(businessId: string): Promise<{ draft: unknown; published: unknown; version: number; published_at: string | null; artwork_url: string | null; artwork_urls: unknown[] } | null> {
+    const { data, error } = await db.from('card_designs').select('draft, published, version, published_at, artwork_url, artwork_urls').eq('business_id', businessId).maybeSingle();
     if (error) throw err(error);
     return data;
   },

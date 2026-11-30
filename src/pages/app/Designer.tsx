@@ -145,6 +145,7 @@ export default function Designer() {
   const [saving, setSaving] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [artSaved, setArtSaved] = useState(false);
   useEffect(() => {
     if (!design || savedJson !== null) return;
     const r = designQ.data;
@@ -182,6 +183,7 @@ export default function Designer() {
       setSavedJson(json);
       setPublishedJson(json);
       setPublishedAt(r.published_at);
+      setArtSaved(true);
       void qc.invalidateQueries({ queryKey: ['design', bid] });
       void callFn('wallet-push', { business_id: bid, all: true }).catch(() => undefined);
       toast.success('Published — every card updates on customers’ phones');
@@ -201,7 +203,9 @@ export default function Designer() {
     );
   }
 
-  const live = publishedJson !== null && publishedJson === json;
+  // The card art has to be drawn and saved too, or wallet cards would go out without it.
+  const hasArt = Array.isArray(designQ.data?.artwork_urls) && designQ.data!.artwork_urls.length > 0;
+  const live = publishedJson !== null && publishedJson === json && (hasArt || artSaved);
   const status = saving
     ? { dot: 'bg-sky-500', text: 'Saving…' }
     : live
