@@ -4,15 +4,17 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
+        sans: ['Manrope', 'system-ui', 'sans-serif'],
+        display: ['Manrope', 'system-ui', 'sans-serif'],
       },
       colors: {
-        ink: { DEFAULT: '#0B1220', 2: '#131C2E', 3: '#1C2740' },
-        brand: { DEFAULT: '#6D5BFF', 2: '#8B7CFF', soft: '#ECE9FF' },
-        lime: { DEFAULT: '#C6F432' },
+        // Text Management: bright green, dark green, mint
+        ink: { DEFAULT: '#0E2611', 2: '#14341A', 3: '#1C4422' },
+        brand: { DEFAULT: '#53B749', 2: '#45A23C', soft: '#E7F7EA', deep: '#34722C', deeper: '#24561F' },
+        mint: { DEFAULT: '#E7F7EA', 2: '#F3FBF4' },
+        lime: { DEFAULT: '#9BE07A' },
       },
-      boxShadow: { glow: '0 0 0 1px rgba(255,255,255,.06), 0 30px 80px -20px rgba(109,91,255,.45)' },
+      boxShadow: { glow: '0 18px 40px -14px rgba(83,183,73,.55)', soft: '0 1px 2px rgba(16,40,18,.04), 0 12px 32px -16px rgba(16,40,18,.18)' },
       keyframes: {
         rise: { from: { opacity: '0', transform: 'translateY(14px)' }, to: { opacity: '1', transform: 'none' } },
         pop: { '0%': { transform: 'scale(.6)', opacity: '0' }, '70%': { transform: 'scale(1.08)' }, '100%': { transform: 'scale(1)', opacity: '1' } },

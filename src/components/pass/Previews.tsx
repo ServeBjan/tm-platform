@@ -202,7 +202,7 @@ export function GooglePass({ design, ctx }: { design: CardDesign; ctx: PassCtx }
   );
 }
 
-function Phone({ kind, children }: { kind: 'apple' | 'google'; children: ReactNode }) {
+export function Phone({ kind, children }: { kind: 'apple' | 'google'; children: ReactNode }) {
   return (
     <div className="rounded-[2.7rem] bg-neutral-900 p-[10px] shadow-2xl ring-1 ring-black/40">
       <div className={cn('flex h-[690px] w-[340px] flex-col overflow-hidden rounded-[2.2rem]', kind === 'apple' ? 'bg-black' : 'bg-[#f1f3f4]')}>

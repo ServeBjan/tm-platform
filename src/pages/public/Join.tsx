@@ -73,7 +73,7 @@ export default function Join() {
           </FitWidth>
         </div>
         <div className="w-full animate-rise rounded-[28px] bg-white p-6 text-ink shadow-2xl [animation-delay:120ms] sm:p-8">
-          <h1 className="font-display text-3xl font-bold leading-tight tracking-tight">Join {b.name}</h1>
+          <h1 className="text-3xl font-extrabold leading-tight tracking-[-0.02em]">Join {b.name}</h1>
           <p className="mt-2 text-neutral-500">
             {b.program.type === 'stamps' ? `Collect ${b.program.goal} stamps and get ${b.program.reward}.` : `Earn points every visit — ${b.program.goal} gets you ${b.program.reward}.`} It lives in your Apple or Google Wallet.
           </p>
@@ -87,7 +87,7 @@ export default function Join() {
             <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your first name" autoComplete="given-name" maxLength={40} />
             <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Mobile number" type="tel" autoComplete="tel" inputMode="tel" />
             <Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email (optional)" type="email" autoComplete="email" />
-            <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-[#F6F7FB] p-3 text-sm">
+            <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-mint-2 p-3 text-sm">
               <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 ${consent ? 'border-brand bg-brand text-white' : 'border-black/20 bg-white'}`}>{consent ? <Check className="h-3.5 w-3.5" /> : null}</span>
               <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="sr-only" />
               <span>Send me offers from {b.name} by text and email. I can stop any time.</span>

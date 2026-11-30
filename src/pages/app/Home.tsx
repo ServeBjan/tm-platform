@@ -41,20 +41,25 @@ export default function Home() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-sm font-medium text-neutral-500">{hello} 👋</p>
-          <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{business!.name}</h1>
-        </div>
-        <div className="flex gap-2">
-          <Link to="/app/scan">
-            <Button icon={<ScanLine className="h-4 w-4" />}>Scan a card</Button>
-          </Link>
-          <Link to="/app/card" className="hidden sm:block">
-            <Button variant="outline" icon={<CreditCard className="h-4 w-4" />}>
-              Design card
-            </Button>
-          </Link>
+      <div className="relative overflow-hidden rounded-[32px] bg-brand-deep p-6 text-white sm:p-8">
+        <div className="bg-grid absolute inset-0 opacity-60" />
+        <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-brand/50 blur-[80px]" />
+        <div className="relative flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <p className="text-sm font-semibold text-lime">{hello} 👋</p>
+            <h1 className="mt-1 text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl">{business!.name}</h1>
+            <p className="mt-2 max-w-md text-white/70">{s ? (s.ready ? `${s.ready} customer${s.ready === 1 ? ' is' : 's are'} ready for a reward.` : `${s.members} member${s.members === 1 ? '' : 's'} so far — keep that QR code on the counter.`) : ' '}</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link to="/app/scan">
+              <Button icon={<ScanLine className="h-4 w-4" />}>Scan a card</Button>
+            </Link>
+            <Link to="/app/card">
+              <Button variant="light" icon={<CreditCard className="h-4 w-4" />}>
+                Design card
+              </Button>
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -67,10 +72,12 @@ export default function Home() {
         ].map((t) => (
           <Card key={t.label} className="p-4 sm:p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[13px] font-medium text-neutral-500">{t.label}</span>
-              <t.icon className="h-4 w-4 text-neutral-400" />
+              <span className="text-[13px] font-semibold text-ink/60">{t.label}</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-soft text-brand-deep">
+                <t.icon className="h-4 w-4" />
+              </span>
             </div>
-            <div className="mt-2 font-display text-3xl font-bold tabular-nums">{t.value ?? '–'}</div>
+            <div className="mt-2 text-3xl font-extrabold tabular-nums">{t.value ?? '–'}</div>
             <div className="mt-0.5 text-xs text-neutral-500">{t.hint}</div>
           </Card>
         ))}
@@ -83,7 +90,7 @@ export default function Home() {
               <h2 className="font-semibold">Last 14 days</h2>
               <div className="flex gap-3 text-xs text-neutral-500">
                 <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-brand" /> Visits</span>
-                <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-lime" /> New members</span>
+                <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-brand-deep" /> New members</span>
               </div>
             </div>
             <div className="mt-5 flex h-40 items-stretch gap-1.5">
@@ -92,8 +99,8 @@ export default function Home() {
                 const j = Number(d.joins);
                 return (
                   <div key={d.day} className="flex flex-1 flex-col justify-end gap-0.5" title={`${d.day}: ${v} visits, ${j} joined`}>
-                    <div className="rounded-t-md bg-lime" style={{ height: `${(j / maxDay) * 100}%`, minHeight: j ? 4 : 0 }} />
-                    <div className={cn('rounded-md bg-brand', !v && !j && 'bg-black/[0.06]')} style={{ height: `${(v / maxDay) * 100}%`, minHeight: 4 }} />
+                    <div className="rounded-t-md bg-brand-deep" style={{ height: `${(j / maxDay) * 100}%`, minHeight: j ? 4 : 0 }} />
+                    <div className={cn('rounded-md bg-brand', !v && !j && 'bg-mint')} style={{ height: `${(v / maxDay) * 100}%`, minHeight: 4 }} />
                   </div>
                 );
               })}
@@ -104,7 +111,7 @@ export default function Home() {
             <h2 className="font-semibold">Getting started</h2>
             <ul className="mt-4 space-y-2">
               {steps.map((st) => (
-                <li key={st.label} className="flex items-center gap-3 rounded-2xl bg-[#F6F7FB] px-3 py-3">
+                <li key={st.label} className="flex items-center gap-3 rounded-2xl bg-mint-2 px-3 py-3">
                   <span className={cn('flex h-7 w-7 shrink-0 items-center justify-center rounded-full', st.done ? 'bg-emerald-500 text-white' : 'border-2 border-black/15')}>{st.done ? <Check className="h-4 w-4" /> : null}</span>
                   <span className={cn('flex-1 text-[15px]', st.done && 'text-neutral-400 line-through')}>{st.label}</span>
                   {!st.done && st.to ? (
@@ -117,7 +124,7 @@ export default function Home() {
             </ul>
           </Card>
 
-          <Card className="overflow-hidden bg-ink text-white">
+          <Card className="overflow-hidden border-none bg-ink text-white">
             <div className="flex items-start gap-4">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10">
                 <MessageSquare className="h-5 w-5" />
@@ -134,7 +141,7 @@ export default function Home() {
         </div>
 
         <div className="space-y-6">
-          <Card className="bg-gradient-to-b from-[#EEF0FF] to-white">
+          <Card className="bg-gradient-to-b from-mint to-white">
             <div className="flex items-center justify-between">
               <h2 className="font-semibold">Your card</h2>
               <Link to="/app/card" className="text-sm font-semibold text-brand">
@@ -178,7 +185,7 @@ function JoinCard({ url, name, primary }: { url: string; name: string; primary: 
         <div className="mx-auto my-3 w-fit rounded-2xl bg-white p-2.5">
           <QRCodeSVG value={url} size={128} />
         </div>
-        <div className="font-display text-xl font-bold">Scan to join</div>
+        <div className="text-xl font-extrabold">Scan to join</div>
         <div className="text-xs opacity-80">Add it to Apple or Google Wallet</div>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-2">

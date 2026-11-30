@@ -256,9 +256,9 @@ export default function Designer() {
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[84px_minmax(360px,400px)_minmax(0,1fr)]">
-        <nav className="hidden border-r border-black/[0.06] bg-[#F6F7FB] lg:flex lg:flex-col lg:items-center lg:gap-1 lg:py-3">
+        <nav className="hidden border-r border-black/[0.06] bg-mint-2 lg:flex lg:flex-col lg:items-center lg:gap-1 lg:py-3">
           {TABS.map((t) => (
-            <button key={t.id} type="button" onClick={() => setTab(t.id)} className={cn('flex w-[72px] flex-col items-center gap-1 rounded-2xl py-2.5 text-[11px] font-semibold transition-colors', tab === t.id ? 'bg-ink text-white shadow' : 'text-neutral-500 hover:bg-black/5 hover:text-ink')}>
+            <button key={t.id} type="button" onClick={() => setTab(t.id)} className={cn('flex w-[72px] flex-col items-center gap-1 rounded-2xl py-2.5 text-[11px] font-semibold transition-colors', tab === t.id ? 'bg-brand-deep text-white shadow-soft' : 'text-ink/55 hover:bg-mint hover:text-brand-deep')}>
               {t.icon}
               {t.label}
             </button>

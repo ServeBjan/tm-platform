@@ -72,25 +72,33 @@ function pickColours(cands: string[], theme: string | null): { primary: string; 
 function Shell({ children, card, step }: { children: ReactNode; card: ReactNode; step: Step }) {
   const idx = ORDER.indexOf(step === 'scanning' ? 'site' : step === 'inbox' || step === 'creating' ? 'account' : step);
   return (
-    <div className="relative min-h-[100dvh] overflow-hidden bg-ink text-white">
-      <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
-      <div className="pointer-events-none absolute -left-40 top-[-10%] h-[520px] w-[520px] rounded-full bg-brand/40 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-[-20%] h-[520px] w-[520px] rounded-full bg-lime/20 blur-[140px]" />
-      <div className="relative mx-auto flex min-h-[100dvh] max-w-6xl flex-col px-5 sm:px-8">
-        <header className="flex h-16 items-center justify-between">
+    <div className="min-h-[100dvh] bg-white text-ink lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      {/* Form side */}
+      <div className="relative flex min-h-[100dvh] flex-col px-5 sm:px-10 lg:px-16">
+        <header className="flex h-20 items-center justify-between">
           <Link to="/">
-            <Logo dark />
+            <Logo />
           </Link>
           <div className="flex items-center gap-1.5">
             {ORDER.map((s, i) => (
-              <span key={s} className={cn('h-1.5 rounded-full transition-all duration-500', i <= idx ? 'w-6 bg-lime' : 'w-1.5 bg-white/20')} />
+              <span key={s} className={cn('h-1.5 rounded-full transition-all duration-500', i <= idx ? 'w-6 bg-brand' : 'w-1.5 bg-brand-deep/15')} />
             ))}
           </div>
         </header>
-        <main className="flex flex-1 flex-col gap-8 pb-10 pt-2 lg:grid lg:grid-cols-[minmax(0,1fr)_420px] lg:items-center lg:gap-16">
-          <div className="order-2 lg:order-1">{children}</div>
-          <div className="order-1 flex justify-center lg:order-2">{card}</div>
-        </main>
+        {/* Card on top on phones */}
+        <div className="-mx-5 mb-6 flex justify-center overflow-hidden bg-brand-deep py-6 sm:-mx-10 lg:hidden">
+          <div className="bg-grid pointer-events-none absolute inset-x-0 h-0" />
+          {card}
+        </div>
+        <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col justify-center pb-12 lg:pb-16">{children}</main>
+      </div>
+      {/* Card side */}
+      <div className="relative hidden overflow-hidden bg-brand-deep lg:flex lg:items-center lg:justify-center">
+        <div className="bg-grid absolute inset-0 opacity-70" />
+        <div className="absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-brand/40 blur-[110px]" />
+        <div className="absolute -bottom-40 -left-24 h-[420px] w-[420px] rounded-full bg-lime/20 blur-[120px]" />
+        <div className="relative">{card}</div>
+        <p className="absolute bottom-8 left-0 right-0 text-center text-sm font-semibold text-ink/60">Your card, live — exactly how customers will see it</p>
       </div>
     </div>
   );
@@ -98,8 +106,8 @@ function Shell({ children, card, step }: { children: ReactNode; card: ReactNode;
 
 function FloatingCard({ children, small }: { children: ReactNode; small?: boolean }) {
   return (
-    <div className={cn('relative', small ? 'scale-[0.62] -my-24 sm:scale-75 sm:-my-14 lg:my-0 lg:scale-100' : '')}>
-      <div className="absolute inset-6 rounded-[40px] bg-brand/50 blur-3xl" />
+    <div className={cn('relative', small ? '-my-[72px] scale-[0.62] sm:-my-12 sm:scale-75 lg:my-0 lg:scale-100' : '')}>
+      <div className="absolute inset-8 rounded-[40px] bg-black/40 blur-3xl" />
       <div className="relative animate-float">{children}</div>
     </div>
   );
@@ -108,22 +116,22 @@ function FloatingCard({ children, small }: { children: ReactNode; small?: boolea
 function Title({ eyebrow, children, sub }: { eyebrow?: string; children: ReactNode; sub?: ReactNode }) {
   return (
     <div className="animate-rise">
-      {eyebrow ? <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.18em] text-lime">{eyebrow}</p> : null}
-      <h1 className="font-display text-[34px] font-bold leading-[1.05] tracking-tight sm:text-5xl">{children}</h1>
-      {sub ? <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-white/65">{sub}</p> : null}
+      {eyebrow ? <p className="mb-3 inline-flex rounded-full bg-brand-soft px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em] text-brand-deep">{eyebrow}</p> : null}
+      <h1 className="text-[36px] font-extrabold leading-[1.04] tracking-[-0.03em] sm:text-5xl">{children}</h1>
+      {sub ? <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-ink/65">{sub}</p> : null}
     </div>
   );
 }
 
 function Back({ onClick }: { onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-white/60 hover:text-white">
+    <button type="button" onClick={onClick} className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ink/55 hover:text-ink">
       <ArrowLeft className="h-4 w-4" /> Back
     </button>
   );
 }
 
-const darkInput = 'border-white/10 bg-white/[0.06] text-white placeholder:text-white/35 focus:border-lime focus:ring-lime/20';
+const darkInput = '';
 
 /* ───────────────────────────── page ───────────────────────────── */
 
@@ -330,12 +338,12 @@ export default function Start() {
   const card = (
     <FloatingCard small={step !== 'done'}>
       {step === 'scanning' ? (
-        <div className="relative w-[320px] overflow-hidden rounded-[22px] bg-white/[0.06] ring-1 ring-white/10" style={{ aspectRatio: '1074 / 1344' }}>
+        <div className="relative w-[320px] overflow-hidden rounded-[22px] bg-white/[0.08] ring-1 ring-white/15" style={{ aspectRatio: '1074 / 1344' }}>
           <div className="absolute inset-0 animate-shimmer bg-[linear-gradient(110deg,transparent_25%,rgba(255,255,255,.10)_50%,transparent_75%)] bg-[length:200%_100%]" />
           <div className="absolute inset-x-6 bottom-8 space-y-3">
-            <div className="h-6 w-2/3 rounded-full bg-white/10" />
-            <div className="h-4 w-1/2 rounded-full bg-white/10" />
-            <div className="mx-auto mt-6 h-24 w-24 rounded-xl bg-white/10" />
+            <div className="h-6 w-2/3 rounded-full bg-white/15" />
+            <div className="h-4 w-1/2 rounded-full bg-white/15" />
+            <div className="mx-auto mt-6 h-24 w-24 rounded-xl bg-white/15" />
           </div>
         </div>
       ) : (
@@ -353,7 +361,7 @@ export default function Start() {
     body = (
       <div className="space-y-8">
         <Title eyebrow="Free to start · 2 minutes" sub="Paste your website and we’ll build a beautiful Apple Wallet and Google Wallet loyalty card for you — logo, colours and all.">
-          Your loyalty card, <span className="text-lime">built for you</span>.
+          Your loyalty card, <span className="text-brand">built for you</span>.
         </Title>
         <form
           className="animate-rise space-y-3 [animation-delay:120ms]"
@@ -363,31 +371,31 @@ export default function Start() {
           }}
         >
           <div className="relative">
-            <Link2 className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-white/40" />
+            <Link2 className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/45" />
             <Input autoFocus value={url} onChange={(e) => setUrl(e.target.value)} placeholder="yourbusiness.co.uk or @instagram" className={cn('h-16 rounded-2xl pl-12 text-lg', darkInput)} inputMode="url" autoCapitalize="none" autoCorrect="off" />
           </div>
-          <Button type="submit" size="lg" className="h-16 w-full rounded-2xl text-lg" icon={<Wand2 className="h-5 w-5" />}>
+          <Button type="submit" size="lg" className="h-16 w-full text-lg" icon={<Wand2 className="h-5 w-5" />}>
             Build my card
           </Button>
-          <button type="button" onClick={() => setStep('you')} className="w-full py-2 text-sm font-medium text-white/55 hover:text-white">
+          <button type="button" onClick={() => setStep('you')} className="w-full py-2 text-sm font-medium text-ink/55 hover:text-ink">
             No website? Start from scratch
           </button>
         </form>
-        <div className="animate-rise grid grid-cols-3 gap-3 text-center text-[13px] text-white/60 [animation-delay:220ms]">
+        <div className="animate-rise grid grid-cols-3 gap-3 text-center text-[13px] text-ink/60 [animation-delay:220ms]">
           {[
-            ['No app to download', <Smartphone key="a" className="mx-auto mb-1.5 h-5 w-5 text-lime" />],
-            ['iPhone & Android', <Sparkles key="b" className="mx-auto mb-1.5 h-5 w-5 text-lime" />],
-            ['Live in minutes', <Check key="c" className="mx-auto mb-1.5 h-5 w-5 text-lime" />],
+            ['No app to download', <Smartphone key="a" className="mx-auto mb-1.5 h-5 w-5 text-brand" />],
+            ['iPhone & Android', <Sparkles key="b" className="mx-auto mb-1.5 h-5 w-5 text-brand" />],
+            ['Live in minutes', <Check key="c" className="mx-auto mb-1.5 h-5 w-5 text-brand" />],
           ].map(([t, i]) => (
-            <div key={String(t)} className="rounded-2xl bg-white/[0.04] px-2 py-3 ring-1 ring-white/[0.06]">
+            <div key={String(t)} className="rounded-2xl bg-mint px-2 py-3">
               {i}
               {t}
             </div>
           ))}
         </div>
-        <p className="text-sm text-white/45">
+        <p className="text-sm text-ink/50">
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-white hover:underline">
+          <Link to="/login" className="font-bold text-brand-deep hover:underline">
             Log in
           </Link>
         </p>
@@ -401,13 +409,13 @@ export default function Start() {
         <Title eyebrow="Hang tight">Building your card…</Title>
         <ul className="space-y-3">
           {found.map((s, i) => (
-            <li key={s} className="flex animate-rise items-center gap-3 text-lg text-white/85">
+            <li key={s} className="flex animate-rise items-center gap-3 text-lg text-ink">
               {i < found.length - 1 ? (
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-lime text-ink">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-white">
                   <Check className="h-4 w-4" />
                 </span>
               ) : (
-                <Loader2 className="h-7 w-7 animate-spin text-lime" />
+                <Loader2 className="h-7 w-7 animate-spin text-brand" />
               )}
               {s}
             </li>
@@ -426,27 +434,27 @@ export default function Start() {
         </Title>
         <div className="animate-rise space-y-5 [animation-delay:100ms]">
           <label className="block space-y-2">
-            <span className="text-sm font-semibold text-white/70">Business name</span>
+            <span className="text-sm font-semibold text-ink/70">Business name</span>
             <Input value={d.name} onChange={(e) => set({ name: e.target.value })} placeholder="e.g. The Coffee Corner" className={cn('h-14 text-lg', darkInput)} maxLength={60} />
           </label>
           <div className="flex items-center gap-4">
-            <div className="flex h-20 w-32 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-2.5">
+            <div className="flex h-20 w-32 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-mint p-2.5">
               {d.logo ? <img src={d.logo} alt="" className="max-h-full max-w-full object-contain" /> : <ImagePlus className="h-6 w-6 text-neutral-400" />}
             </div>
             <div className="space-y-2">
               <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={(e) => void onLogo(e.target.files?.[0])} />
-              <Button variant="light" size="sm" onClick={() => fileRef.current?.click()} icon={<Upload className="h-4 w-4" />}>
+              <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()} icon={<Upload className="h-4 w-4" />}>
                 {d.logo ? 'Change logo' : 'Upload logo'}
               </Button>
-              <p className="text-xs text-white/45">A logo with a see-through background looks best.</p>
+              <p className="text-xs text-ink/50">A logo with a see-through background looks best.</p>
             </div>
           </div>
           <div className="space-y-2">
-            <span className="text-sm font-semibold text-white/70">Your colours</span>
+            <span className="text-sm font-semibold text-ink/70">Your colours</span>
             <div className="flex flex-wrap items-center gap-3">
               {(['primary', 'secondary'] as const).map((k) => (
-                <label key={k} className="relative flex cursor-pointer items-center gap-2 rounded-full bg-white/[0.06] py-1.5 pl-1.5 pr-3 ring-1 ring-white/10">
-                  <span className="h-8 w-8 rounded-full ring-2 ring-white/20" style={{ background: d[k] }} />
+                <label key={k} className="relative flex cursor-pointer items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-3 ring-1 ring-brand-deep/15">
+                  <span className="h-8 w-8 rounded-full ring-2 ring-white shadow" style={{ background: d[k] }} />
                   <span className="text-sm">{k === 'primary' ? 'Main' : 'Highlight'}</span>
                   <input type="color" value={d[k].toLowerCase()} onChange={(e) => set({ [k]: e.target.value.toUpperCase() } as Partial<Draft>)} className="absolute inset-0 cursor-pointer opacity-0" aria-label={k === 'primary' ? 'Main colour' : 'Highlight colour'} />
                 </label>
@@ -454,24 +462,24 @@ export default function Start() {
             </div>
             <div className="flex flex-wrap gap-2 pt-1">
               {SWATCHES.map((c) => (
-                <button key={c} type="button" aria-label={`Use ${c}`} onClick={() => set({ primary: c, secondary: contrast(d.secondary, c) >= 1.8 ? d.secondary : '#FFB703' })} className="h-7 w-7 rounded-full ring-2 ring-white/10 transition hover:scale-110" style={{ background: c }} />
+                <button key={c} type="button" aria-label={`Use ${c}`} onClick={() => set({ primary: c, secondary: contrast(d.secondary, c) >= 1.8 ? d.secondary : '#FFB703' })} className="h-7 w-7 rounded-full ring-2 ring-white shadow transition hover:scale-110" style={{ background: c }} />
               ))}
             </div>
           </div>
           <div className="space-y-2">
-            <span className="text-sm font-semibold text-white/70">Photo for your card</span>
+            <span className="text-sm font-semibold text-ink/70">Photo for your card</span>
             <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
               <input ref={photoRef} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={(e) => onPhoto(e.target.files?.[0])} />
-              <button type="button" onClick={() => photoRef.current?.click()} className="flex h-20 w-20 shrink-0 flex-col items-center justify-center gap-1 rounded-2xl bg-white/[0.06] text-xs text-white/70 ring-1 ring-white/10 hover:bg-white/10">
+              <button type="button" onClick={() => photoRef.current?.click()} className="flex h-20 w-20 shrink-0 flex-col items-center justify-center gap-1 rounded-2xl bg-mint text-xs font-semibold text-brand-deep hover:bg-brand-soft">
                 <Upload className="h-5 w-5" /> Upload
               </button>
               {d.photos.map((p) => (
-                <button key={p} type="button" onClick={() => set({ photo: p, lookId: 'photo' })} className={cn('h-20 w-20 shrink-0 overflow-hidden rounded-2xl ring-2 transition', d.photo === p ? 'ring-lime' : 'ring-transparent opacity-80 hover:opacity-100')}>
+                <button key={p} type="button" onClick={() => set({ photo: p, lookId: 'photo' })} className={cn('h-20 w-20 shrink-0 overflow-hidden rounded-2xl ring-2 transition', d.photo === p ? 'ring-brand' : 'ring-transparent opacity-80 hover:opacity-100')}>
                   <img src={p} alt="" className="h-full w-full object-cover" />
                 </button>
               ))}
               {d.photo ? (
-                <button type="button" onClick={() => set({ photo: null, lookId: d.lookId === 'photo' ? 'bold' : d.lookId })} className="flex h-20 shrink-0 items-center px-3 text-xs text-white/55 hover:text-white">
+                <button type="button" onClick={() => set({ photo: null, lookId: d.lookId === 'photo' ? 'bold' : d.lookId })} className="flex h-20 shrink-0 items-center px-3 text-xs text-ink/55 hover:text-ink">
                   No photo
                 </button>
               ) : null}
@@ -505,30 +513,30 @@ export default function Start() {
               key={id}
               type="button"
               onClick={() => setP({ type: id, goal: id === 'stamps' ? 8 : 100 })}
-              className={cn('rounded-2xl p-4 text-left ring-1 transition', p.type === id ? 'bg-white text-ink ring-white' : 'bg-white/[0.05] ring-white/10 hover:bg-white/10')}
+              className={cn('rounded-2xl p-4 text-left ring-1 transition', p.type === id ? 'bg-brand-deep text-white ring-brand-deep' : 'bg-white ring-brand-deep/15 hover:bg-mint-2')}
             >
-              <span className={cn('mb-3 flex h-11 w-11 items-center justify-center rounded-xl', p.type === id ? 'bg-brand text-white' : 'bg-white/10')}>{icon}</span>
+              <span className={cn('mb-3 flex h-11 w-11 items-center justify-center rounded-xl', p.type === id ? 'bg-brand text-white' : 'bg-brand-soft text-brand-deep')}>{icon}</span>
               <span className="block font-semibold">{t}</span>
-              <span className={cn('block text-sm', p.type === id ? 'text-neutral-500' : 'text-white/55')}>{h}</span>
+              <span className={cn('block text-sm', p.type === id ? 'text-white/70' : 'text-ink/55')}>{h}</span>
             </button>
           ))}
         </div>
         <div className="animate-rise space-y-3 [animation-delay:160ms]">
-          <span className="text-sm font-semibold text-white/70">{p.type === 'stamps' ? 'Stamps for a reward' : 'Points for a reward (1 point per £1)'}</span>
+          <span className="text-sm font-semibold text-ink/70">{p.type === 'stamps' ? 'Stamps for a reward' : 'Points for a reward (1 point per £1)'}</span>
           <div className="flex flex-wrap gap-2">
             {(p.type === 'stamps' ? [5, 6, 8, 10, 12] : [50, 100, 150, 200, 500]).map((n) => (
-              <button key={n} type="button" onClick={() => setP({ goal: n })} className={cn('h-12 min-w-[56px] rounded-xl px-3 text-lg font-semibold ring-1 transition', p.goal === n ? 'bg-lime text-ink ring-lime' : 'bg-white/[0.05] ring-white/10 hover:bg-white/10')}>
+              <button key={n} type="button" onClick={() => setP({ goal: n })} className={cn('h-12 min-w-[56px] rounded-full px-4 text-lg font-bold ring-1 transition', p.goal === n ? 'bg-brand text-white ring-brand' : 'bg-white ring-brand-deep/15 hover:bg-mint-2')}>
                 {n}
               </button>
             ))}
           </div>
         </div>
         <div className="animate-rise space-y-3 [animation-delay:220ms]">
-          <span className="text-sm font-semibold text-white/70">The reward</span>
+          <span className="text-sm font-semibold text-ink/70">The reward</span>
           <Input value={p.reward} onChange={(e) => setP({ reward: e.target.value })} maxLength={40} className={cn('h-14 text-lg', darkInput)} />
           <div className="flex flex-wrap gap-2">
             {REWARDS.map((r) => (
-              <button key={r} type="button" onClick={() => setP({ reward: r })} className={cn('rounded-full px-3 py-1.5 text-sm ring-1 transition', p.reward === r ? 'bg-white text-ink ring-white' : 'bg-white/[0.05] text-white/75 ring-white/10 hover:bg-white/10')}>
+              <button key={r} type="button" onClick={() => setP({ reward: r })} className={cn('rounded-full px-3 py-1.5 text-sm ring-1 transition', p.reward === r ? 'bg-brand-deep text-white ring-brand-deep' : 'bg-white text-ink/75 ring-brand-deep/15 hover:bg-mint-2')}>
                 {r}
               </button>
             ))}
@@ -552,7 +560,7 @@ export default function Start() {
           {LOOKS.filter((l) => l.id !== 'photo' || d.photo).map((l) => {
             const look = defaultDesign(lookBrand, d.program, l.id);
             return (
-              <button key={l.id} type="button" onClick={() => set({ lookId: l.id })} className={cn('group rounded-2xl p-2 text-left ring-2 transition', d.lookId === l.id ? 'bg-white/10 ring-lime' : 'ring-transparent hover:bg-white/5')}>
+              <button key={l.id} type="button" onClick={() => set({ lookId: l.id })} className={cn('group rounded-2xl p-2 text-left ring-2 transition', d.lookId === l.id ? 'bg-brand-soft ring-brand' : 'ring-transparent hover:bg-mint-2')}>
                 <FitWidth width={320} className="pointer-events-none">
                   <ApplePoster design={look} ctx={ctx} />
                 </FitWidth>
@@ -587,7 +595,7 @@ export default function Start() {
           <Button type="submit" size="lg" className="w-full" loading={busy}>
             Create my card
           </Button>
-          <p className="text-center text-xs text-white/40">Free to start. No card details needed.</p>
+          <p className="text-center text-xs text-ink/45">Free to start. No card details needed.</p>
         </form>
       </div>
     );
@@ -596,10 +604,10 @@ export default function Start() {
   if (step === 'inbox') {
     body = (
       <div className="space-y-6">
-        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-lime text-ink">
+        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand text-white">
           <Mail className="h-7 w-7" />
         </span>
-        <Title sub={<>We’ve sent a link to <b className="text-white">{email}</b>. Tap it and your card goes live straight away — everything you’ve done is saved.</>}>Check your inbox</Title>
+        <Title sub={<>We’ve sent a link to <b className="text-ink">{email}</b>. Tap it and your card goes live straight away — everything you’ve done is saved.</>}>Check your inbox</Title>
       </div>
     );
   }
@@ -607,14 +615,14 @@ export default function Start() {
   if (step === 'creating') {
     body = (
       <div className="space-y-6">
-        <Loader2 className="h-10 w-10 animate-spin text-lime" />
+        <Loader2 className="h-10 w-10 animate-spin text-brand" />
         <Title sub={drawn ? 'Drawing your card for every step of progress, so each customer sees their own.' : undefined}>Making your card live…</Title>
         {drawn ? (
           <div className="max-w-md space-y-2">
-            <div className="h-2 overflow-hidden rounded-full bg-white/10">
-              <div className="h-full rounded-full bg-lime transition-all duration-500" style={{ width: `${Math.round((drawn.done / Math.max(1, drawn.total)) * 100)}%` }} />
+            <div className="h-2 overflow-hidden rounded-full bg-mint">
+              <div className="h-full rounded-full bg-brand transition-all duration-500" style={{ width: `${Math.round((drawn.done / Math.max(1, drawn.total)) * 100)}%` }} />
             </div>
-            <p className="text-sm text-white/55">
+            <p className="text-sm text-ink/55">
               {drawn.done} of {drawn.total}
             </p>
           </div>
@@ -676,19 +684,19 @@ function CounterPoster({ url, name, primary }: { url: string; name: string; prim
     }
   };
   return (
-    <div className="rounded-3xl bg-white/[0.06] p-3 ring-1 ring-white/10">
+    <div className="rounded-3xl bg-mint p-3">
       <div ref={ref} className="rounded-2xl p-4 text-center text-white" style={{ background: primary }}>
         <div className="text-[13px] font-bold uppercase tracking-widest opacity-80">{name || 'Our loyalty card'}</div>
         <div className="mx-auto my-2.5 w-fit rounded-xl bg-white p-2">
           <QRCodeSVG value={url} size={104} />
         </div>
-        <div className="font-display text-lg font-bold leading-tight">Scan to join</div>
+        <div className="text-lg font-extrabold leading-tight">Scan to join</div>
         <div className="text-[11px] opacity-80">Add it to Apple or Google Wallet</div>
       </div>
-      <Button variant="light" size="sm" className="mt-3 w-full" loading={busy} onClick={() => void download()} icon={<Download className="h-4 w-4" />}>
+      <Button variant="dark" size="sm" className="mt-3 w-full" loading={busy} onClick={() => void download()} icon={<Download className="h-4 w-4" />}>
         Download for your counter
       </Button>
-      <p className="mt-2 break-all text-center text-[11px] text-white/45">{url.replace(/^https?:\/\//, '')}</p>
+      <p className="mt-2 break-all text-center text-[11px] text-ink/50">{url.replace(/^https?:\/\//, '')}</p>
     </div>
   );
 }

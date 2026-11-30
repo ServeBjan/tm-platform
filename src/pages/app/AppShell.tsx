@@ -19,9 +19,9 @@ export default function AppShell() {
   const loc = useLocation();
   return (
     <div className="min-h-[100dvh] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
-      <aside className="sticky top-0 hidden h-[100dvh] flex-col border-r border-black/[0.06] bg-white px-4 py-5 lg:flex">
-        <Logo className="px-2" />
-        <div className="mt-6 rounded-2xl bg-[#F6F7FB] p-2.5">
+      <aside className="sticky top-0 hidden h-[100dvh] flex-col border-r border-brand-deep/[0.07] bg-white px-4 py-5 lg:flex">
+        <Logo className="px-1" />
+        <div className="mt-6 rounded-2xl bg-mint-2 p-2.5">
           <div className="flex items-center gap-2.5">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-black/5">
               {business?.logo_url ? <img src={business.logo_url} alt="" className="max-h-full max-w-full object-contain p-1" /> : <span className="text-sm font-bold">{business?.name.charAt(0)}</span>}
@@ -44,13 +44,13 @@ export default function AppShell() {
         </div>
         <nav className="mt-5 space-y-1">
           {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => cn('flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium transition', isActive ? 'bg-ink text-white' : 'text-neutral-600 hover:bg-black/[0.04] hover:text-ink')}>
+            <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => cn('flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium transition', isActive ? 'bg-brand-deep text-white shadow-soft' : 'text-ink/70 hover:bg-mint hover:text-brand-deep')}>
               <n.icon className="h-[18px] w-[18px]" />
               {n.label}
             </NavLink>
           ))}
         </nav>
-        <div className="mt-auto rounded-2xl bg-gradient-to-br from-brand to-[#9A8CFF] p-4 text-white">
+        <div className="mt-auto rounded-2xl bg-gradient-to-br from-brand-deep to-brand p-4 text-white">
           <div className="text-sm font-semibold">Your join link</div>
           <div className="mt-1 break-all text-xs opacity-85">{window.location.host}/j/{business?.slug}</div>
         </div>
@@ -70,15 +70,15 @@ export default function AppShell() {
           if (n.to === '/app/scan') {
             return (
               <NavLink key={n.to} to={n.to} className="flex flex-col items-center justify-center">
-                <span className="-mt-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand text-white shadow-glow">
+                <span className="-mt-6 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-glow ring-4 ring-white">
                   <n.icon className="h-6 w-6" />
                 </span>
-                <span className="mt-0.5 text-[10px] font-semibold text-brand">Scan</span>
+                <span className="mt-0.5 text-[10px] font-bold text-brand-deep">Scan</span>
               </NavLink>
             );
           }
           return (
-            <NavLink key={n.to} to={n.to} end={n.end} className={cn('flex flex-col items-center gap-0.5 py-2 text-[10px] font-semibold', active ? 'text-ink' : 'text-neutral-400')}>
+            <NavLink key={n.to} to={n.to} end={n.end} className={cn('flex flex-col items-center gap-0.5 py-2 text-[10px] font-bold', active ? 'text-brand-deep' : 'text-ink/40')}>
               <n.icon className="h-5 w-5" />
               {n.label}
             </NavLink>

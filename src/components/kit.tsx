@@ -19,7 +19,7 @@ export function Slider({ value, min, max, step = 1, onChange, className }: { val
         '[&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-brand [&::-moz-range-thumb]:bg-white',
         className,
       )}
-      style={{ background: `linear-gradient(to right, #6D5BFF ${pct}%, rgba(0,0,0,.08) ${pct}%)` }}
+      style={{ background: `linear-gradient(to right, #53B749 ${pct}%, rgba(0,0,0,.08) ${pct}%)` }}
     />
   );
 }

@@ -13,7 +13,7 @@ export default function Messages() {
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
       <div>
         <div className="flex items-center gap-2">
-          <h1 className="font-display text-3xl font-bold tracking-tight">Texts</h1>
+          <h1 className="text-3xl font-extrabold tracking-[-0.02em]">Texts</h1>
           <Pill tone="brand">Coming next</Pill>
         </div>
         <p className="text-neutral-500">Send offers to your members by text and straight to their wallet card.</p>
@@ -21,12 +21,12 @@ export default function Messages() {
       <div className="grid gap-3 sm:grid-cols-2">
         <Card>
           <MessageSquare className="h-5 w-5 text-brand" />
-          <div className="mt-3 font-display text-3xl font-bold">{s?.can_text ?? '–'}</div>
+          <div className="mt-3 text-3xl font-extrabold">{s?.can_text ?? '–'}</div>
           <div className="text-sm text-neutral-500">members said yes to offers by text</div>
         </Card>
         <Card>
           <Bell className="h-5 w-5 text-brand" />
-          <div className="mt-3 font-display text-3xl font-bold">{s?.in_wallet ?? '–'}</div>
+          <div className="mt-3 text-3xl font-extrabold">{s?.in_wallet ?? '–'}</div>
           <div className="text-sm text-neutral-500">cards in a wallet — wallet messages are free</div>
         </Card>
       </div>
@@ -41,7 +41,7 @@ export default function Messages() {
           ].map(([I, t, h]) => {
             const Icon = I as typeof Zap;
             return (
-              <div key={String(t)} className="flex gap-3 rounded-2xl bg-[#F6F7FB] p-4">
+              <div key={String(t)} className="flex gap-3 rounded-2xl bg-mint-2 p-4">
                 <Icon className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
                 <div>
                   <div className="font-semibold">{String(t)}</div>

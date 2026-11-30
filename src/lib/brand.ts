@@ -3,7 +3,7 @@
  * so renaming the product later is a one-file change.
  */
 export const BRAND = {
-  name: 'TM Loyalty',
+  name: 'Text Management Loyalty',
   short: 'TM',
   tagline: 'Wallet loyalty cards and texts for your business',
   supportEmail: 'support@textmanagement.co.uk',

@@ -66,7 +66,7 @@ export default function Settings() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
-      <h1 className="font-display text-3xl font-bold tracking-tight">Settings</h1>
+      <h1 className="text-3xl font-extrabold tracking-[-0.02em]">Settings</h1>
 
       <Card className="space-y-4">
         <h2 className="font-semibold">Your business</h2>

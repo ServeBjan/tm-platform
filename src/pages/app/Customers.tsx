@@ -28,7 +28,7 @@ export default function Customers() {
     <div className="mx-auto max-w-5xl space-y-5 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl font-bold tracking-tight">Customers</h1>
+          <h1 className="text-3xl font-extrabold tracking-[-0.02em]">Customers</h1>
           <p className="text-neutral-500">{list.data ? `${list.data.length}${list.data.length === 300 ? '+' : ''} members` : ' '}</p>
         </div>
       </div>
@@ -62,7 +62,7 @@ export default function Customers() {
                 </div>
               </div>
               <div className="hidden w-40 sm:block">{prog.data ? <Progress balance={r.balance} goal={prog.data.goal} /> : null}</div>
-              <div className="w-16 text-right font-display text-lg font-bold tabular-nums">
+              <div className="w-16 text-right text-lg font-extrabold tabular-nums">
                 {r.balance}
                 {prog.data ? <span className="text-xs text-neutral-400">/{prog.data.goal}</span> : null}
               </div>
@@ -80,8 +80,8 @@ export default function Customers() {
                 ['All time', row.lifetime],
                 ['Rewards', row.rewards_redeemed],
               ].map(([l, v]) => (
-                <div key={String(l)} className="rounded-2xl bg-[#F6F7FB] py-3">
-                  <div className="font-display text-2xl font-bold">{v}</div>
+                <div key={String(l)} className="rounded-2xl bg-mint-2 py-3">
+                  <div className="text-2xl font-extrabold">{v}</div>
                   <div className="text-xs text-neutral-500">{l}</div>
                 </div>
               ))}

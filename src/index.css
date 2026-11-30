@@ -4,8 +4,9 @@
 
 :root { color-scheme: light; }
 html, body, #root { min-height: 100%; }
-body { @apply bg-[#F6F7FB] text-ink antialiased; font-feature-settings: 'cv11', 'ss01'; }
+body { @apply bg-mint-2 text-ink antialiased; }
 .dark-surface { @apply bg-ink text-white; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
-.bg-grid { background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size: 22px 22px; }
+.bg-grid { background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px); background-size: 22px 22px; }
+.bg-grid-dark { background-image: radial-gradient(rgba(14,38,17,.07) 1px, transparent 1px); background-size: 22px 22px; }

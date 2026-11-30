@@ -87,7 +87,7 @@ export default function Scan() {
   return (
     <div className="mx-auto max-w-xl space-y-5 px-4 py-6 sm:px-6 lg:py-10">
       <div>
-        <h1 className="font-display text-3xl font-bold tracking-tight">Scan a card</h1>
+        <h1 className="text-3xl font-extrabold tracking-[-0.02em]">Scan a card</h1>
         <p className="text-neutral-500">Scan the QR code on their phone, or type their mobile number.</p>
       </div>
 
@@ -134,7 +134,7 @@ export default function Scan() {
             <>
               <div>
                 <div className="mb-2 flex items-baseline justify-between">
-                  <span className="font-display text-4xl font-bold tabular-nums">
+                  <span className="text-4xl font-extrabold tabular-nums">
                     {found.balance}
                     <span className="text-lg text-neutral-400"> / {prog.data.goal}</span>
                   </span>

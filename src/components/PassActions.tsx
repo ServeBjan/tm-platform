@@ -53,7 +53,7 @@ export function PassActions({
       {program.type === 'points' ? (
         <div className="flex flex-wrap gap-2">
           {[5, 10, 20, 50].map((v) => (
-            <button key={v} type="button" onClick={() => setN(v)} className={cn('rounded-full px-3 py-1.5 text-sm font-semibold', n === v ? 'bg-ink text-white' : 'bg-black/[0.05]')}>
+            <button key={v} type="button" onClick={() => setN(v)} className={cn('rounded-full px-3 py-1.5 text-sm font-semibold', n === v ? 'bg-brand-deep text-white' : 'bg-mint text-brand-deep')}>
               £{v} spend
             </button>
           ))}

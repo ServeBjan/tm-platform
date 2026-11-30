@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { Button, Input, Logo } from '@/components/ui';
+import { Button, Input, Logo, TmMark } from '@/components/ui';
 import { supabase } from '@/lib/supabase';
 import { useSession } from '@/lib/session';
 
@@ -30,33 +30,46 @@ export default function Login() {
   };
 
   return (
-    <div className="flex min-h-[100dvh] items-center justify-center bg-ink px-5 text-white">
-      <div className="bg-grid pointer-events-none fixed inset-0 opacity-60" />
-      <div className="relative w-full max-w-sm">
-        <Link to="/">
-          <Logo dark />
-        </Link>
-        <h1 className="mt-8 font-display text-4xl font-bold tracking-tight">Welcome back</h1>
-        <form
-          className="mt-6 space-y-3"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void login();
-          }}
-        >
-          <Input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" className="border-white/10 bg-white/[0.06] text-white placeholder:text-white/35" />
-          <Input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" className="border-white/10 bg-white/[0.06] text-white placeholder:text-white/35" />
-          <Button type="submit" size="lg" className="w-full" loading={busy}>
-            Log in
-          </Button>
-        </form>
-        <div className="mt-4 flex justify-between text-sm text-white/55">
-          <button type="button" onClick={() => void reset()} className="hover:text-white">
-            Forgot password?
-          </button>
-          <Link to="/start" className="font-semibold text-white hover:underline">
-            Create a card
+    <div className="min-h-[100dvh] bg-white text-ink lg:grid lg:grid-cols-2">
+      <div className="flex min-h-[100dvh] flex-col px-5 sm:px-10 lg:px-16">
+        <header className="flex h-20 items-center">
+          <Link to="/">
+            <Logo />
           </Link>
+        </header>
+        <main className="mx-auto flex w-full max-w-[420px] flex-1 flex-col justify-center pb-16">
+          <h1 className="text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">Welcome back</h1>
+          <p className="mt-3 text-ink/60">Log in to manage your card, your customers and your messages.</p>
+          <form
+            className="mt-8 space-y-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void login();
+            }}
+          >
+            <Input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" />
+            <Input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" />
+            <Button type="submit" size="lg" className="w-full" loading={busy}>
+              Log in
+            </Button>
+          </form>
+          <div className="mt-5 flex justify-between text-sm font-semibold text-ink/55">
+            <button type="button" onClick={() => void reset()} className="hover:text-ink">
+              Forgot password?
+            </button>
+            <Link to="/start" className="text-brand-deep hover:underline">
+              Create a card
+            </Link>
+          </div>
+        </main>
+      </div>
+      <div className="relative hidden overflow-hidden bg-brand-deep lg:flex lg:flex-col lg:items-center lg:justify-center lg:p-16">
+        <div className="bg-grid absolute inset-0 opacity-70" />
+        <div className="absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-brand/40 blur-[110px]" />
+        <div className="relative max-w-md text-white">
+          <TmMark className="h-16 w-[72px]" />
+          <p className="mt-8 text-4xl font-extrabold leading-tight tracking-[-0.02em]">Every visit counts. Every customer comes back.</p>
+          <p className="mt-4 text-lg text-white/70">Wallet loyalty cards and texts, from Text Management.</p>
         </div>
       </div>
     </div>
