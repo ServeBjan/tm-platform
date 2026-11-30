@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { CreditCard, Home, MessageSquare, ScanLine, Settings, Users } from 'lucide-react';
 import { Logo } from '@/components/ui';
 import { useSession } from '@/lib/session';
@@ -12,7 +12,7 @@ const NAV = [
   { to: '/app/messages', label: 'Texts', icon: MessageSquare },
   { to: '/app/settings', label: 'Settings', icon: Settings },
 ];
-const MOBILE = ['/app', '/app/card', '/app/scan', '/app/customers', '/app/settings'];
+const MOBILE = ['/app', '/app/card', '/app/scan', '/app/customers', '/app/messages'];
 
 export default function AppShell() {
   const { business, businesses, pick } = useSession();
@@ -59,7 +59,12 @@ export default function AppShell() {
       <div className="min-w-0 pb-24 lg:pb-0">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-black/[0.06] bg-white/90 px-4 backdrop-blur lg:hidden">
           <Logo />
-          <span className="max-w-[45%] truncate text-sm font-semibold text-neutral-600">{business?.name}</span>
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="hidden max-w-[40vw] truncate text-sm font-semibold text-ink/60 min-[430px]:block">{business?.name}</span>
+            <Link to="/app/settings" aria-label="Settings" className={cn('flex h-9 w-9 items-center justify-center rounded-full', loc.pathname.startsWith('/app/settings') ? 'bg-brand-deep text-white' : 'bg-mint text-brand-deep')}>
+              <Settings className="h-[18px] w-[18px]" />
+            </Link>
+          </div>
         </header>
         <Outlet />
       </div>
