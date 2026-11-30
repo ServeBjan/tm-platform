@@ -12,6 +12,7 @@ import './index.css';
 const link = document.createElement('link');
 link.rel = 'stylesheet';
 link.href = FONT_CSS;
+link.crossOrigin = 'anonymous'; // lets card pictures embed these fonts
 document.head.appendChild(link);
 
 const qc = new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } } });

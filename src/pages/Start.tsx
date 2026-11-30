@@ -139,6 +139,7 @@ export default function Start() {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [made, setMade] = useState<{ slug: string; token: string | null } | null>(null);
+  const [drawn, setDrawn] = useState<{ done: number; total: number } | null>(null);
   const set = (p: Partial<Draft>) => setD((x) => ({ ...x, ...p }));
 
   const lookBrand: LookBrand = useMemo(
@@ -263,7 +264,7 @@ export default function Start() {
       }
       // Draw the card art (one per step of progress) so wallet cards can be issued straight away.
       try {
-        await publishCard(made1.id, defaultDesign({ name: draft.name, logoUrl: logo, primary: draft.primary, secondary: draft.secondary, photo }, draft.program, draft.lookId), draft.program, draft.name);
+        await publishCard(made1.id, defaultDesign({ name: draft.name, logoUrl: logo, primary: draft.primary, secondary: draft.secondary, photo }, draft.program, draft.lookId), draft.program, draft.name, (done, total) => setDrawn({ done, total }));
       } catch {
         /* the dashboard's designer shows "Publish" until the art is saved */
       }
@@ -607,7 +608,17 @@ export default function Start() {
     body = (
       <div className="space-y-6">
         <Loader2 className="h-10 w-10 animate-spin text-lime" />
-        <Title>Making your card live…</Title>
+        <Title sub={drawn ? 'Drawing your card for every step of progress, so each customer sees their own.' : undefined}>Making your card live…</Title>
+        {drawn ? (
+          <div className="max-w-md space-y-2">
+            <div className="h-2 overflow-hidden rounded-full bg-white/10">
+              <div className="h-full rounded-full bg-lime transition-all duration-500" style={{ width: `${Math.round((drawn.done / Math.max(1, drawn.total)) * 100)}%` }} />
+            </div>
+            <p className="text-sm text-white/55">
+              {drawn.done} of {drawn.total}
+            </p>
+          </div>
+        ) : null}
       </div>
     );
   }
